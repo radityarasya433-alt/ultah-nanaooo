@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fffaf5; --pink:#f3dce2; --rose:#b77d8d;
+  --darkrose:#805463; --text:#59454c; --line:#ead4dc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;background:#f6e9ec;color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+.hide{display:none!important}
+.card{
+  width:100%;max-width:480px;min-height:590px;background:var(--cream);
+  border:1px solid #f0e3e5;border-radius:24px;padding:42px 30px;
+  text-align:center;position:relative;box-shadow:0 14px 40px #9d6b7a12;
+}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid var(--line);border-radius:17px;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a47a88;margin:22px 0}
+h1,h2{font-family:'Playfair Display',serif;font-weight:400}
+h1{font-size:clamp(38px,9vw,55px);line-height:1.2;color:var(--darkrose);margin:28px 0 15px}
+.script{font-family:'Parisienne',cursive;font-size:56px;color:var(--rose)}
+.copy{font-size:15px;line-height:1.9;margin:18px auto;max-width:340px}
+.flower{font-size:36px;color:#c99ba8;margin:25px}
+.btn{
+  display:inline-block;margin-top:18px;padding:12px 23px;border-radius:30px;
+  background:var(--darkrose);color:white;border:0;font:500 13px 'DM Sans',sans-serif;
+  cursor:pointer;transition:.2s
+}
+.btn:hover{background:#9b7180;transform:translateY(-2px)}
+.btn.secondary{background:#f2e2e7;color:var(--darkrose)}
+input{
+  width:190px;padding:13px 10px;margin:25px auto 8px;display:block;
+  border:0;border-bottom:1px solid #c99ba8;background:transparent;
+  text-align:center;letter-spacing:8px;font-size:22px;color:var(--darkrose);outline:none
+}
+.note{font-size:12px;color:#a47a88;margin:15px}
+
+/* STYLE BINGKAI FOTO POLAROID */
+.photo-frame{
+  background:#fff;
+  padding:12px 12px 20px;
+  border-radius:12px;
+  border:1px solid #f0e3e5;
+  box-shadow:0 10px 25px #9d6b7a18;
+  max-width:250px;
+  margin:22px auto 10px;
+  transform:rotate(-2deg);
+  transition:transform .3s ease;
+}
+.photo-frame:hover{
+  transform:rotate(0deg) scale(1.02);
+}
+.photo-frame img{
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border-radius:6px;
+  display:block;
+  background:#f6e9ec;
+}
+.photo-caption{
+  font-family:'Parisienne',cursive;
+  font-size:26px;
+  color:var(--rose);
+  margin-top:12px;
+  line-height:1;
+}
+
+.paper{
+  text-align:left;background:#fffdf9;border:1px solid #f0e3e5;
+  border-radius:14px;padding:24px 22px;margin:24px 0;line-height:1.85;font-size:14px
+}
+.paper h2{text-align:center;font-size:27px;color:var(--darkrose);margin-bottom:20px}
+.paper p{margin-bottom:16px}
+.signature{text-align:right;font-family:'Parisienne',cursive;font-size:30px;color:var(--rose);margin-top:20px}
+.fade{animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){.card{padding:32px 20px;min-height:570px}.paper{padding:20px 17px}.copy{font-size:14px}}
+</style>
+</head>
+<body>
+
+<section class="screen" id="page1">
+ <div class="card">
+  <p class="eyebrow">a little something for you</p>
+  <div class="flower">୨୧</div>
+  <h1>Happy Birthday</h1>
+  <p class="copy">A small little letter for someone who deserves a lovely day, and lots of reasons to smile.</p>
+  <p class="script">just for you ♡</p>
+  <button class="btn" onclick="showPage('page2')">Open your letter</button>
+  <p class="note">take your time, it's a little surprise</p>
+ </div>
+</section>
+
+<section class="screen hide" id="page2">
+ <div class="card">
+  <p class="eyebrow">a tiny secret</p>
+  <div class="flower">♡</div>
+  <h2 style="font-size:32px;margin:25px 0;color:var(--darkrose)">One little lock</h2>
+  <p class="copy">Before reading your birthday letter, enter the secret number.</p>
+  <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••">
+  <p class="note" id="message">a little six-digit surprise</p>
+  <button class="btn" onclick="unlock()">Unlock ♡</button>
+  <br><button class="btn secondary" onclick="showPage('page1')">Go back</button>
+ </div>
+</section>
+
+<section class="screen hide" id="page3">
+ <div class="card">
+  <p class="eyebrow">written with warm wishes</p>
+  <h2 class="script" style="margin-top:20px">Dear birthday girl,</h2>
+
+  <!-- TEMPAT FOTO DI SINI -->
+  <div class="photo-frame">
+    <!-- Ganti tulisan "foto.jpg" dengan nama file foto atau link URL foto kamu -->
+    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80" alt="Birthday Girl">
+    <p class="photo-caption">the birthday girl ♡</p>
+  </div>
+
+  <div class="paper">
+   <h2>Happy birthday 🤍</h2>
+   <p>Hari ini adalah hari di mana seseorang yang cukup berharga dalam hidupku bertambah usia. Mungkin kita bukan orang yang selalu bersama setiap waktu, bukan juga seseorang yang punya hubungan lebih dari sekadar teman, tapi aku tetap bersyukur karena pernah mengenal seseorang seperti kamu.</p>
+   <p>Di hari spesialmu ini, aku berharap semesta selalu punya cara untuk membuatmu bahagia, bahkan di hari-hari ketika kamu sendiri lupa bagaimana caranya tersenyum. Semoga hal-hal baik selalu menemukan jalan menuju hidupmu, dan semoga setiap langkah yang kamu ambil membawa kamu lebih dekat dengan apa yang selama ini kamu impikan.</p>
+   <p>Aku berharap kamu selalu dikelilingi orang-orang yang tulus, orang-orang yang menghargai keberadaanmu tanpa harus kamu berusaha menjadi seseorang yang berbeda. Semoga kamu selalu punya tempat untuk pulang ketika dunia terasa terlalu melelahkan, punya seseorang untuk bercerita ketika pikiranmu terlalu ramai, dan punya cukup alasan untuk tetap percaya bahwa hidup masih menyimpan banyak hal indah yang belum kamu temui.</p>
+   <p>Terima kasih sudah menjadi bagian kecil dari cerita hidupku. Mungkin kehadiranmu tidak selalu disadari setiap saat, tapi bukan berarti keberadaanmu tidak berarti. Ada orang-orang yang datang hanya sebentar, tetapi meninggalkan kesan yang cukup lama.</p>
+   <p>Di umur yang baru ini, jangan terlalu keras pada dirimu sendiri. Kamu tidak harus selalu kuat, tidak harus selalu baik-baik saja, dan tidak harus selalu tahu ke mana hidup akan membawamu. Tidak apa-apa jika sesekali merasa lelah. Hidup bukan perlombaan tentang siapa yang paling cepat sampai, melainkan perjalanan tentang bagaimana kita tetap bertumbuh meskipun jalannya tidak selalu mudah.</p>
+   <p>Semoga kamu tidak hanya bertambah usia, tetapi juga bertambah bahagia, bertambah bijaksana, dan semakin mengenal dirimu sendiri. Semoga hal-hal yang pernah membuatmu sedih perlahan tergantikan oleh kebahagiaan yang jauh lebih besar. Semoga semua doa yang belum sempat kamu ceritakan kepada siapa pun bisa menemukan jalannya untuk menjadi nyata.</p>
+   <p>And lastly, I hope life treats you kindly. I hope you find happiness in the smallest things, peace in the busiest days, and hope even when things don't go as planned.</p>
+   <p>Once again, happy birthday. Stay healthy, stay happy, and never forget that you deserve all the good things this world has to offer.</p>
+   <p>Enjoy your day, and keep being you. 🤍</p>
+   <div class="signature">from a friend ♡</div>
+  </div>
+  <p class="script">Have the sweetest day</p>
+  <button class="btn" onclick="showPage('page4')">One last thing</button>
+ </div>
+</section>
+
+<section class="screen hide" id="page4">
+ <div class="card">
+  <p class="eyebrow">and one last wish</p>
+  <div class="flower">✿</div>
+  <h1 style="font-size:42px">Make a wish</h1>
+  <p class="copy">Semoga hari-harimu dipenuhi hal-hal kecil yang bikin senyum, orang-orang yang tulus, dan kejutan manis yang nggak kamu sangka.</p>
+  <p class="script">You deserve lovely things.</p>
+  <p class="copy">And hey… you're not getting older, you're just becoming a limited edition. 🎀</p>
+  <button class="btn" onclick="showPage('page1')">Read it again ♡</button>
+  <p class="note">happy birthday, little sunshine</p>
+ </div>
+</section>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.add('hide'));
+ const p=document.getElementById(id);
+ p.classList.remove('hide');
+ p.classList.add('fade');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function unlock(){
+ const value=document.getElementById('pin').value;
+ const msg=document.getElementById('message');
+ if(value==='271904'){
+   msg.textContent='Unlocked! A little letter is waiting ♡';
+   setTimeout(()=>showPage('page3'),500);
+ }else{
+   msg.textContent='Not quite! Try the secret number again ♡';
+   document.getElementById('pin').value='';
+ }
+}
+document.getElementById('pin').addEventListener('keydown',e=>{
+ if(e.key==='Enter')unlock();
+});
+</script>
+</body>
+</html>
